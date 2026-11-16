@@ -65,12 +65,98 @@
   window.dataLayer = window.dataLayer || [];
   const enqueue = function () { window.dataLayer.push(arguments); };
 
-  // Discard pre-consent or opted-out interactions; sanitize WhatsApp enquiry text
+  const debounceWindow = 2000;
+  const lastContactClicks = new Map();
+
+  function detectContentCategory() {
+    const p = (window.location.pathname || '').toLowerCase();
+    if (p.includes('wedding')) return 'Wedding Choreography';
+    if (p.includes('salsa') || p.includes('bachata')) return 'Salsa Bachata';
+    if (p.includes('private')) return 'Private Classes';
+    if (p.includes('kids')) return 'Kids Dance';
+    return 'General';
+  }
+
+  function handleContactConversion(eventName, params) {
+    params = params || {};
+    let rawDestination = params.event_label || '';
+    let cleanDestination = rawDestination;
+
+    // Privacy Sanitization: strip ?text= and query parameters from WhatsApp or Phone URLs
+    if (cleanDestination.includes('wa.me') || cleanDestination.includes('whatsapp.com')) {
+      try {
+        const u = new URL(cleanDestination, window.location.href);
+        cleanDestination = u.origin + u.pathname;
+      } catch (_) {}
+    } else if (cleanDestination.startsWith('tel:')) {
+      cleanDestination = cleanDestination.split('?')[0];
+    }
+    params.event_label = cleanDestination;
+
+    // Debounce rapid multi-clicks within 2000ms per destination URL
+    const now = Date.now();
+    const lastTime = lastContactClicks.get(cleanDestination) || 0;
+    if (now - lastTime < debounceWindow) {
+      return null;
+    }
+    lastContactClicks.set(cleanDestination, now);
+
+    // Deterministic Event ID (timestamp + random string) for CAPI deduplication
+    const eventId = 'kdf_' + now + '_' + Math.random().toString(36).slice(2, 9);
+    params.event_id = eventId;
+    params.transaction_id = eventId;
+
+    // Honor consent and production guard
+    if (choice.marketing && production) {
+      const isWhatsApp = eventName === 'click_whatsapp' || cleanDestination.includes('wa.me') || cleanDestination.includes('whatsapp');
+      const contentName = isWhatsApp ? 'WhatsApp Inquiry' : 'Phone Call';
+      const category = detectContentCategory();
+
+      const metaPayload = {
+        content_name: contentName,
+        content_category: category,
+        event_label: cleanDestination,
+        event_id: eventId
+      };
+
+      // Support Meta Test Events tool code via URL (?test_event_code=...) or window global
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const testCode = urlParams.get('test_event_code') || urlParams.get('meta_test_code') || window.__kdfMetaTestEventCode;
+        if (testCode) {
+          metaPayload.test_event_code = testCode;
+        }
+      } catch (_) {}
+
+      // Dispatch via Meta Pixel SDK (uses non-blocking async image beacon)
+      if (window.fbq) {
+        window.fbq('trackSingle', ids.meta, 'Contact', metaPayload, { eventID: eventId });
+      }
+    }
+
+    return eventId;
+  }
+
+  // Intercept delegated link clicks at capture phase for maximum reliability on mobile
+  document.addEventListener('click', event => {
+    const link = event.target && event.target.closest && event.target.closest('a[href*="wa.me"], a[href^="tel:"], a[href^="whatsapp:"]');
+    if (!link) return;
+    const href = link.getAttribute('href') || link.href || '';
+    const isCall = href.startsWith('tel:');
+    handleContactConversion(isCall ? 'click_call' : 'click_whatsapp', {
+      event_label: href
+    });
+  }, true);
+
+  // Discard pre-consent or opted-out interactions; sanitize WhatsApp enquiry text and trigger Meta Contact
   window.gtag = function () {
     if (arguments[0] === 'event' && !choice.analytics) return;
     if (arguments[0] === 'event' && arguments[2] && typeof arguments[2] === 'object') {
+      const eventName = arguments[1];
       const params = arguments[2];
-      if (typeof params.event_label === 'string' && params.event_label.includes('wa.me')) {
+      if (['click_whatsapp', 'click_call'].includes(eventName)) {
+        handleContactConversion(eventName, params);
+      } else if (typeof params.event_label === 'string' && params.event_label.includes('wa.me')) {
         try {
           const u = new URL(params.event_label, window.location.href);
           params.event_label = u.origin + u.pathname;
