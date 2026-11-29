@@ -318,7 +318,7 @@
       banner.innerHTML = `<div><strong>Your privacy choices</strong><p>With your permission, we use Google Analytics and Microsoft Clarity (including session replay) to understand visits, and Meta Pixel and advertising features to measure and personalise ads. <a href="/privacy-policy/">Privacy Policy</a></p></div><div class="kdf-cookie-actions"><button type="button" data-choice="reject">Reject optional</button><button type="button" data-choice="manage">Manage choices</button><button type="button" data-choice="accept">Accept all</button></div>`;
     }
     if (preview) {
-      banner.firstElementChild.innerHTML = '<strong>Your privacy choices</strong><p>Analytics and advertising tags are paused in this preview. You can still try the privacy controls. <a href="/privacy-policy/">Privacy Policy</a></p>';
+      banner.firstElementChild.innerHTML = '<strong>Your privacy choices</strong><p>Google Analytics, Microsoft Clarity and Meta Pixel are paused in this preview. <a href="/privacy-policy/">Privacy Policy</a></p>';
     }
     const bannerSlot = document.querySelector('[data-kdf-cookie-slot]') || document.body;
     bannerSlot.appendChild(banner);
