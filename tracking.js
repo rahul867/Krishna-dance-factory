@@ -6,9 +6,10 @@
   // TEMPORARY until 30 Apr 2027, then 'opt-in'
   const CONSENT_MODEL = 'opt-out';
 
-  const production = window.location.protocol === 'https:' &&
+  const preview = document.currentScript?.hasAttribute('data-kdf-preview');
+  const production = !preview && window.location.protocol === 'https:' &&
     ['krishnadancefactory.in', 'www.krishnadancefactory.in'].includes(window.location.hostname);
-  const key = 'kdf-consent-v1';
+  const key = preview ? 'kdf-preview-consent-v1' : 'kdf-consent-v1';
   const lifetime = 180 * 24 * 60 * 60 * 1000;
 
   function isOptInRegion() {
@@ -289,7 +290,7 @@
     if (banner) banner.hidden = true;
     if (dialog && dialog.open) dialog.close();
     if (revoked) {
-      clearOptionalCookies();
+      if (!preview) clearOptionalCookies();
       window.location.reload();
     }
   }
@@ -316,7 +317,11 @@
       // Opt-in region (EEA, UK, Switzerland, or undetermined): strict opt-in
       banner.innerHTML = `<div><strong>Your privacy choices</strong><p>With your permission, we use Google Analytics and Microsoft Clarity (including session replay) to understand visits, and Meta Pixel and advertising features to measure and personalise ads. <a href="/privacy-policy/">Privacy Policy</a></p></div><div class="kdf-cookie-actions"><button type="button" data-choice="reject">Reject optional</button><button type="button" data-choice="manage">Manage choices</button><button type="button" data-choice="accept">Accept all</button></div>`;
     }
-    document.body.appendChild(banner);
+    if (preview) {
+      banner.firstElementChild.innerHTML = '<strong>Your privacy choices</strong><p>Analytics and advertising tags are paused in this preview. You can still try the privacy controls. <a href="/privacy-policy/">Privacy Policy</a></p>';
+    }
+    const bannerSlot = document.querySelector('[data-kdf-cookie-slot]') || document.body;
+    bannerSlot.appendChild(banner);
 
     dialog = document.createElement('dialog');
     dialog.className = 'kdf-cookie-dialog';
