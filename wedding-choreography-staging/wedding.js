@@ -92,6 +92,14 @@
   }
   window.addEventListener('scroll', trackScroll, { passive: true });
 
+  const gallery = document.querySelector('#gallery-photos');
+  document.querySelectorAll('[data-gallery-step]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      gallery.scrollBy({ left: Number(button.dataset.galleryStep) * gallery.clientWidth * .8 });
+    });
+  });
+
   if ('IntersectionObserver' in window) {
     const sticky = document.querySelector('.sticky-cta');
     const visible = new Map();
