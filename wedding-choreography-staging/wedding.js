@@ -2,7 +2,8 @@
   'use strict';
 
   const form = document.querySelector('#availability-form');
-  const { dance, rehearsal, weddingDate, city } = form.elements;
+  const { dance, timeline, rehearsal, weddingDate, city } = form.elements;
+  const preview = document.querySelector('#whatsapp-draft');
   const whatsapp = 'https://wa.me/919599353649';
   const phone = 'tel:+919599353649';
   const dateFormat = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'UTC' });
@@ -19,24 +20,39 @@
     });
   }
 
-  form.addEventListener('change', () => track('wedding_form_start', { cta_location: 'form' }), { once: true });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
+  function selectedLabel(options) {
+    const selected = Array.from(options).find(option => option.checked);
+    return selected?.labels[0].textContent.trim();
+  }
 
-    const message = [
-      "Hi Krishna, I'd like to check availability for wedding choreography.",
-      'Dance: ' + dance.selectedOptions[0].textContent,
-      'Rehearsal: ' + rehearsal.selectedOptions[0].textContent
-    ];
+  function draftMessage() {
+    const details = [];
+    if (dance.value) details.push('Dance: ' + selectedLabel(dance));
 
     if (weddingDate.value) {
       const formattedDate = weddingDate.valueAsDate ? dateFormat.format(weddingDate.valueAsDate) : weddingDate.value;
-      message.push('Wedding date: ' + formattedDate);
+      details.push('Wedding date: ' + formattedDate);
+    } else if (timeline.value) {
+      details.push('Wedding timeline: ' + selectedLabel(timeline));
     }
-    if (city.value.trim()) message.push('Wedding city: ' + city.value.trim());
 
+    if (rehearsal.value) details.push('Rehearsal: ' + selectedLabel(rehearsal));
+    if (city.value.trim()) details.push('Wedding city: ' + city.value.trim());
+    if (!details.length) return '';
+
+    return ["Hi Krishna, I'd like to check availability for wedding choreography.", ...details].join('\n');
+  }
+
+  function updateDraft() {
+    preview.textContent = draftMessage() || 'Choose your options to preview the message.';
+  }
+
+  form.addEventListener('change', updateDraft);
+  form.addEventListener('change', () => track('wedding_form_start', { cta_location: 'form' }), { once: true });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
     const destination = new URL(whatsapp);
-    destination.searchParams.set('text', message.join('\n'));
+    destination.searchParams.set('text', draftMessage());
 
     track('wedding_inquiry_handoff', {
       cta_location: 'form',
@@ -46,6 +62,7 @@
     trackContact('whatsapp', 'form');
     window.location.assign(destination.href);
   });
+  updateDraft();
   form.hidden = false;
   if (window.gtag) document.querySelector('[data-cookie-preferences]').hidden = false;
 
@@ -58,7 +75,10 @@
       return;
     }
 
-    if (action.dataset.dance) dance.value = action.dataset.dance;
+    if (action.dataset.dance) {
+      dance.value = action.dataset.dance;
+      updateDraft();
+    }
     track('wedding_cta_click', { cta_location: action.dataset.availability });
   });
 
