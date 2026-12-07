@@ -151,7 +151,7 @@
 
   // Discard pre-consent or opted-out interactions; sanitize WhatsApp enquiry text and trigger Meta Contact
   window.gtag = function () {
-    if (arguments[0] === 'event' && !choice.analytics) return;
+    if (arguments[0] === 'event' && !choice.analytics && !choice.marketing) return;
     if (arguments[0] === 'event' && arguments[2] && typeof arguments[2] === 'object') {
       const eventName = arguments[1];
       const params = arguments[2];
@@ -164,7 +164,7 @@
         } catch (_) {}
       }
     }
-    enqueue.apply(null, arguments);
+    if (arguments[0] !== 'event' || choice.analytics) enqueue.apply(null, arguments);
   };
 
   const defaultAnalytics = choice.analytics ? 'granted' : 'denied';

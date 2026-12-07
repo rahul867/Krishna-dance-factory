@@ -119,6 +119,14 @@
 
   const sourceLabel = resolveVisitorSource();
 
+  function withWhatsAppReference(message) {
+    const text = message.trim();
+    if (/\n\nReference: /.test(text)) return text;
+    return text ? `${text}\n\n${sourceLabel}` : sourceLabel;
+  }
+
+  window.kdfWithWhatsAppReference = withWhatsAppReference;
+
   function applyReference(link) {
     let destination;
     try {
@@ -136,7 +144,7 @@
     }
     const baseText = currentText.trim();
     link.setAttribute('data-base-text', baseText);
-    const updatedText = baseText ? `${baseText}\n\n${sourceLabel}` : sourceLabel;
+    const updatedText = withWhatsAppReference(baseText);
     link.setAttribute('href', `${destination.origin}${destination.pathname}?text=${encodeURIComponent(updatedText)}`);
   }
 
