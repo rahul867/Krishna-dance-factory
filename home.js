@@ -50,6 +50,16 @@
 
   const SESSION_STORAGE_KEY = 'kdf_visitor_source';
 
+  // Adds the Google Ads campaign / keyword (from utm_campaign, utm_term) to the Reference line.
+  function withAdsDetail(label) {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const clean = v => (v || '').trim().replace(/[^\w .+-]/g, '').slice(0, 40);
+      const camp = clean(p.get('utm_campaign')), term = clean(p.get('utm_term'));
+      return label + (camp ? ' | ' + camp : '') + (term ? ' | kw: ' + term : '');
+    } catch { return label; }
+  }
+
   function detectVisitorSource() {
     let searchParams;
     try {
@@ -94,7 +104,7 @@
     );
 
     if (isGoogleAdsPaid) {
-      return SOURCE_LABELS.GOOGLE_ADS;
+      return withAdsDetail(SOURCE_LABELS.GOOGLE_ADS);
     }
 
     // 2. Google Business Profile (GBP) (Precedence 2)
