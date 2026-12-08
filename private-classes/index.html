@@ -418,33 +418,38 @@
     window.addEventListener('scroll', checkScroll70, { passive: true });
   })();
   </script>
-<!-- GA4 Conversion Event Tracking: Phone Calls & WhatsApp Clicks -->
+<!-- GA4 lead click tracking: one delegated listener, same contract as home.js -->
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // 1. Track Phone Calls (Clean Single Event)
-      document.querySelectorAll('a[href^="tel:"]').forEach(function(callLink) {
-        callLink.addEventListener('click', function() {
-          if (typeof gtag === 'function') {
-            gtag('event', 'click_call', {
-              'event_category': 'Leads',
-              'event_label': this.getAttribute('href')
-            });
-          }
-        });
-      });
-
-      // 2. Track WhatsApp Inquiries (Clean Single Event)
-      document.querySelectorAll('a[href*="wa.me"]').forEach(function(waLink) {
-        waLink.addEventListener('click', function() {
-          if (typeof gtag === 'function') {
-            gtag('event', 'click_whatsapp', {
-              'event_category': 'Leads',
-              'event_label': this.getAttribute('href')
-            });
-          }
-        });
-      });
+  (function () {
+    'use strict';
+    function linkLocation(link) {
+      if (link.closest('.mobile-contact')) return 'mobile_sticky';
+      if (link.closest('header')) return 'header';
+      if (link.closest('footer')) return 'footer';
+      var section = link.closest('section[id]');
+      return section ? section.id : 'page';
+    }
+    function track(name, parameters) {
+      if (typeof window.gtag === 'function') {
+        parameters.transport_type = 'beacon';
+        window.gtag('event', name, parameters);
+      }
+    }
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href]');
+      if (!link) return;
+      var destination;
+      try { destination = new URL(link.href, window.location.href); } catch (_) { return; }
+      var location = linkLocation(link);
+      if (destination.protocol === 'tel:') {
+        track('click_call', { event_category: 'Leads', link_location: location, event_label: destination.href });
+      } else if (destination.hostname === 'wa.me') {
+        track('click_whatsapp', { event_category: 'Leads', link_location: location, event_label: destination.origin + destination.pathname });
+      } else if (destination.hostname === 'www.google.com' && destination.pathname === '/maps/dir/') {
+        track('click_directions', { event_category: 'engagement', event_label: 'studio_directions', link_location: location });
+      }
     });
+  })();
   </script>
 </body>
 </html>
