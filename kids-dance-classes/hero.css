@@ -39,3 +39,34 @@
  .kids-class-hero h1 { font-size:35px; }
  .kids-class-hero .hero-actions { flex-direction:column; align-items:flex-start; gap:16px; }
 }
+
+/* Google rating line under the H1 (same pattern as the Salsa hero). */
+.hero-trust { display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px 10px; margin:-6px 0 16px; font-size:13px; line-height:1.5; color:var(--ink); }
+.hero-trust-stars { color:#bd1726; letter-spacing:.12em; font-size:13px; }
+.hero-trust b { font-weight:700; }
+.hero-trust:hover span:last-child { text-decoration:underline; text-underline-offset:3px; }
+
+/* Phones: heading, rating and main button visible on the first screen. */
+@media(max-width:700px) {
+ .hero.kids-class-hero { padding-top:230px; }
+ .kids-class-photo { height:230px; }
+ .kids-hero-blend { inset:190px 0 auto; }
+ .kids-class-hero .breadcrumb-nav { display:none; }
+ .kids-class-hero .hero-container { padding-block:16px 34px; }
+ .kids-class-hero .hero-copy .eyebrow { margin-bottom:10px; }
+ .kids-class-hero h1 { font-size:34px; margin-bottom:12px; }
+ .kids-class-hero h1 br { display:none; }
+ .hero-trust { margin:0 0 10px; font-size:12px; }
+ .kids-class-hero .hero-intro { font-size:13px; line-height:1.7; }
+ .kids-class-hero .hero-actions { margin-top:16px; }
+}
+@media(max-width:370px) {
+ .hero.kids-class-hero { padding-top:200px; }
+ .kids-class-photo { height:200px; }
+ .kids-hero-blend { inset:160px 0 auto; }
+ .kids-class-hero h1 { font-size:31px; }
+}
+@media(min-width:1400px) {
+ .kids-class-hero .hero-copy { max-width:440px; }
+ .kids-class-hero h1 { font-size:clamp(40px,3.2vw,50px); }
+}
