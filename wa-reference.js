@@ -10,6 +10,7 @@
     GOOGLE_ADS: 'Reference: Google Ads',
     GBP: 'Reference: Google Business Profile',
     GOOGLE_ORGANIC: 'Reference: Google Organic',
+    REDDIT: 'Reference: Reddit',
     UNKNOWN: 'Reference: Website — source unknown'
   };
 
@@ -84,6 +85,15 @@
     );
     if (isGoogleOrganicUtm || isGoogleSearchReferrer) {
       return SOURCE_LABELS.GOOGLE_ORGANIC;
+    }
+
+    // 4. Reddit (utm_source=reddit, or an untagged visit from a Reddit link or the Android app)
+    const isRedditReferrer = !utmSource && (
+      (referrerUrl && /(^|\.)reddit\.com$/i.test(referrerUrl.hostname)) ||
+      /^android-app:\/\/com\.reddit\.frontpage(\/|$)/i.test(document.referrer || '')
+    );
+    if (utmSource === 'reddit' || isRedditReferrer) {
+      return SOURCE_LABELS.REDDIT;
     }
 
     return null;
