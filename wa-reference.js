@@ -99,12 +99,54 @@
     return null;
   }
 
+  // The source is also remembered for 30 days, so a visitor who clicked an ad, closed the tab and
+  // came back directly is still credited to that ad. Not stored when the visitor has declined tracking.
+  const REMEMBER_MS = 30 * 24 * 60 * 60 * 1000;
+
+  function mayRemember() {
+    try {
+      const c = JSON.parse(window.localStorage.getItem('kdf-consent-v1'));
+      if (c && c.version === 1 && Date.now() - c.time < 180 * 24 * 60 * 60 * 1000) {
+        return Boolean(c.analytics || c.marketing);
+      }
+    } catch { /* no saved choice */ }
+    try {
+      // No saved choice: same opt-in regions as tracking.js stay opted out.
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return Boolean(tz) && !/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Faroe)|Arctic\/|UTC$|GMT$|WET$|CET$|EET$)/.test(tz);
+    } catch {
+      return false;
+    }
+  }
+
+  // Direct = typed, bookmarked or internal. A tagged link or another website is a new source.
+  function isDirectArrival() {
+    try {
+      if (new URLSearchParams(window.location.search).get('utm_source')) return false;
+      return !document.referrer || new URL(document.referrer).hostname === window.location.hostname;
+    } catch {
+      return false;
+    }
+  }
+
   function getPreservedSource() {
     try {
-      return window.sessionStorage.getItem(SESSION_STORAGE_KEY);
+      const current = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
+      if (current) return current;
     } catch {
-      return null;
+      // sessionStorage unavailable in restricted/sandboxed contexts
     }
+    try {
+      if (!isDirectArrival() || !mayRemember()) {
+        window.localStorage.removeItem(SESSION_STORAGE_KEY);
+        return null;
+      }
+      const saved = JSON.parse(window.localStorage.getItem(SESSION_STORAGE_KEY));
+      if (saved && typeof saved.label === 'string' && Date.now() - saved.time < REMEMBER_MS) return saved.label;
+    } catch {
+      // localStorage unavailable or unreadable
+    }
+    return null;
   }
 
   function setPreservedSource(source) {
@@ -112,6 +154,16 @@
       window.sessionStorage.setItem(SESSION_STORAGE_KEY, source);
     } catch {
       // sessionStorage unavailable in restricted/sandboxed contexts
+    }
+    if (source === SOURCE_LABELS.UNKNOWN) return;
+    try {
+      if (mayRemember()) {
+        window.localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({ label: source, time: Date.now() }));
+      } else {
+        window.localStorage.removeItem(SESSION_STORAGE_KEY);
+      }
+    } catch {
+      // localStorage unavailable
     }
   }
 
