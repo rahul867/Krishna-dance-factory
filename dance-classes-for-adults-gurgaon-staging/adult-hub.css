@@ -140,3 +140,8 @@
   .adult-hero-note{order:2}
   .adult-page .adult-hero-intro{order:3;font-size:14px;line-height:1.65;margin-top:14px}
 }
+
+/* Staging only: items Krishna must confirm */
+.ph{background:#ffd6d6;color:#b00020;font-weight:700;padding:1px 5px;border-radius:3px;outline:1px dashed #b00020;font-style:normal}
+.ph-banner{background:#b00020;color:#fff;font:600 13px/1.5 Arial,sans-serif;padding:10px 16px;text-align:center}
+.adult-ph-photo{aspect-ratio:1.5;display:flex;align-items:center;justify-content:center;background:#ffd6d6;color:#b00020;font:700 14px Arial,sans-serif;outline:2px dashed #b00020;text-align:center;padding:12px}
