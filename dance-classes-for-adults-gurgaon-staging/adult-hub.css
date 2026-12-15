@@ -1,0 +1,142 @@
+/* Private lessons: existing editorial system with an image-led coaching hero. */
+.adult-page p.eyebrow { font-size:10px; line-height:1.6; }
+.editorial-content.adult-page > .adult-lesson-hero {
+  position:relative; isolation:isolate; overflow:hidden; max-width:none;
+  padding:0; min-height:640px; height:clamp(640px,50vw,780px); background:var(--ivory);
+}
+.adult-lesson-hero-image { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:right center; z-index:-3; }
+.adult-lesson-hero-blend { position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,#f4f0e8 0%,#f4f0e8 17%,#f4f0e8ed 30%,#f4f0e800 49%); }
+.adult-lesson-hero-inner { height:100%; display:flex; align-items:center; }
+.adult-lesson-hero-copy { width:43%; max-width:500px; padding-block:38px; }
+.adult-page .adult-lesson-hero-copy .breadcrumb-nav { margin-bottom:22px; }
+.adult-page .adult-lesson-hero-copy > .eyebrow { margin-bottom:22px; font-size:9px; letter-spacing:.16em; }
+.adult-page .adult-lesson-hero-copy h1 { font-size:clamp(42px,4.1vw,60px); line-height:1.12; margin-bottom:25px; text-wrap:initial; }
+.adult-page .adult-hero-intro { max-width:375px; font-size:15px; line-height:1.85; color:var(--muted); }
+.adult-hero-actions { display:flex; align-items:center; gap:22px; flex-wrap:wrap; margin-top:28px; }
+.adult-page .adult-hero-note { margin-top:14px; color:var(--muted); font-size:11px; }
+.adult-split { display:grid; grid-template-columns:1fr 1fr; gap:95px; align-items:start; }
+.adult-page .adult-intro { border-bottom:1px solid var(--line); }
+.adult-page .eyebrow + h2 { margin-top:18px; }
+.adult-reading-copy p { color:var(--muted); max-width:460px; }
+.adult-reading-copy p + p { margin-top:18px; }
+.adult-page .dance-copy h3 { font-size:clamp(35px,3.3vw,48px); }
+.adult-page .dance-copy p + p { margin-top:16px; }
+.adult-page .dance-copy .text-link { margin-top:27px; }
+.adult-page .dance-photo img { height:auto; aspect-ratio:1.25; }
+.adult-page .adult-coach h2,.adult-page .adult-coach h3 { color:var(--ivory); }
+.adult-page .adult-coach .text-link { color:var(--ivory); }
+.adult-page .adult-coach .teacher-copy > p { color:#bcb7af; }
+.adult-page .adult-coach .teacher-intro { color:var(--ivory); }
+.adult-page .adult-coach .teaching-approach h3 { font-size:23px; }
+.adult-page .adult-coach .teaching-approach p { font-size:13px; }
+.adult-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:48px; padding:0; margin:0; list-style:none; }
+.adult-steps li { border-top:1px solid var(--line); padding-top:22px; }
+.adult-steps h3 { margin-bottom:15px; }
+.adult-steps p { color:var(--muted); font-size:14px; }
+.adult-page .adult-location { background:var(--soft); }
+.adult-location-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.adult-location-grid article + article { border-left:1px solid #c7c0b5; padding-left:60px; }
+.adult-location-grid h3 { margin:12px 0 20px; }
+.adult-location-grid p:not(.eyebrow),.adult-location-grid address { color:var(--muted); font-size:14px; line-height:1.8; }
+.adult-location-grid address { font-style:normal; margin:20px 0 26px; color:var(--ink); }
+.adult-location-grid p + p { margin-top:16px; }
+.adult-location-grid .adult-space-note { border-top:1px solid #c7c0b5; padding-top:17px; }
+.adult-page .faq-intro > p:not(.eyebrow) { max-width:310px; }
+.adult-page .faq-list summary { font-size:15px; }
+.adult-page .faq-list details p { font-size:14px; }
+.adult-page .adult-other-classes { border-top:1px solid var(--line); }
+.adult-other-grid { display:grid; grid-template-columns:1fr 1fr; gap:75px; margin-top:40px; }
+.adult-other-grid article { border-top:1px solid var(--line); padding-top:25px; }
+.adult-other-grid p { color:var(--muted); margin:18px 0 24px; max-width:420px; }
+.adult-page .adult-final { max-width:none; }
+.adult-page .adult-final h2 { font-size:clamp(40px,4.3vw,60px); }
+.adult-page .adult-final .eyebrow { font-size:10px; color:#bcb7af; }
+.adult-page .adult-final .enquiry-actions > p { font-size:12px; }
+@media (min-width:1800px) {
+  .adult-lesson-hero-image { width:1800px; left:auto; right:calc((100vw - 1800px)/2); }
+}
+@media(max-width:1100px) and (min-width:901px) {
+  .adult-lesson-hero-copy { width:44%; }
+  .adult-page .adult-lesson-hero-copy h1 { font-size:43px; }
+  .adult-page .adult-hero-intro { font-size:14px; }
+  .adult-hero-actions { flex-direction:column; align-items:flex-start; gap:16px; }
+}
+@media(max-width:900px) {
+  .editorial-content.adult-page > .adult-lesson-hero { height:auto; min-height:0; padding-top:370px; }
+  .adult-lesson-hero-image { height:370px; object-fit:cover; object-position:78% center; }
+  .adult-lesson-hero-blend { inset:325px 0 auto; height:46px; background:linear-gradient(0deg,#f4f0e8,#f4f0e800); }
+  .adult-lesson-hero-inner { height:auto; display:block; }
+  .adult-lesson-hero-copy { width:100%; max-width:650px; padding-block:30px 48px; }
+  .adult-page .adult-lesson-hero-copy h1 { font-size:48px; }
+  .adult-page .adult-hero-intro { max-width:540px; }
+  .adult-split { gap:45px; }
+  .adult-location-grid { gap:40px; }
+  .adult-location-grid article + article { padding-left:35px; }
+  .adult-steps { gap:28px; }
+  .adult-other-grid { gap:40px; }
+}
+@media(max-width:700px) {
+  .editorial-content.adult-page > .adult-lesson-hero { padding-top:300px; }
+  .adult-lesson-hero-image { height:300px; object-position:80% center; }
+  .adult-lesson-hero-blend { inset:255px 0 auto; }
+  .adult-page .adult-lesson-hero-copy h1 { font-size:40px; }
+  .adult-page .adult-lesson-hero-copy .breadcrumb-nav { margin-bottom:18px; }
+  .adult-page .adult-lesson-hero-copy > .eyebrow { margin-bottom:17px; font-size:9px; }
+  .adult-page .adult-hero-intro { font-size:14px; }
+  .adult-hero-actions { gap:18px; margin-top:24px; }
+  .adult-hero-actions .quiet-link { font-size:12px; }
+  .adult-split,.adult-location-grid,.adult-other-grid { grid-template-columns:1fr; gap:30px; }
+  .adult-page .adult-styles .section-heading { margin-bottom:36px; }
+  .adult-page .dance-copy h3 { font-size:37px; }
+  .adult-reading-copy p,.adult-other-grid p { font-size:14px; }
+  .adult-page .adult-coach .teacher-photo img { aspect-ratio:3/4; }
+  .adult-steps { grid-template-columns:1fr; gap:28px; }
+  .adult-steps .step-number { margin-bottom:14px; }
+  .adult-location-grid article + article { border-left:0; border-top:1px solid #c7c0b5; padding:30px 0 0; }
+  .adult-page .adult-final h2 { font-size:40px; }
+}
+@media(max-width:370px) {
+  .adult-page .adult-lesson-hero-copy h1 { font-size:35px; }
+  .adult-hero-actions { align-items:flex-start; flex-direction:column; }
+  .adult-page .adult-final h2 { font-size:35px; }
+}
+
+/* Adult hub: style cards, trust line, not-taught list */
+.adult-trust{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:-6px 0 16px;font-size:13px;line-height:1.5;color:var(--ink)}
+.adult-trust-stars{color:#bd1726;letter-spacing:.12em}
+.adult-trust b{font-weight:700}
+.adult-style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.adult-style-card{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:18px}
+.adult-style-card figure{margin:0 0 18px}
+.adult-style-card img{width:100%;aspect-ratio:1.5;object-fit:cover}
+.adult-style-card h3{font-size:30px;line-height:1.1;letter-spacing:-.025em;margin-bottom:10px}
+.adult-style-card p{font-size:14px;line-height:1.75;color:var(--muted)}
+.adult-style-card .adult-fee{margin-top:10px;color:var(--ink);font-weight:600}
+.adult-style-card .text-link{margin-top:auto;align-self:flex-start;padding-top:16px}
+.adult-style-card .text-link,.adult-style-card .adult-fee{font-size:13px}
+.adult-not-taught{max-width:760px}
+.adult-not-taught ul{list-style:none;padding:0;margin:18px 0 22px}
+.adult-not-taught li{position:relative;padding:8px 0 8px 22px;font-size:15px;line-height:1.7;color:var(--muted)}
+.adult-not-taught li:before{content:'—';position:absolute;left:0;color:#af3540}
+.adult-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;padding:0;margin:0}
+.adult-pick li{border-top:1px solid var(--line);padding-top:18px}
+.adult-pick h3{font-size:24px;margin-bottom:8px}
+.adult-pick p{font-size:14px;line-height:1.75;color:var(--muted)}
+@media(max-width:900px){.adult-style-grid,.adult-pick{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.adult-style-grid,.adult-pick{grid-template-columns:1fr;gap:34px}.adult-style-card h3{font-size:34px}}
+
+/* Phones: keep the main WhatsApp button in the first screen */
+@media(max-width:700px){
+  .editorial-content.adult-page > .adult-lesson-hero{padding-top:215px}
+  .adult-lesson-hero-image{height:215px}
+  .adult-lesson-hero-blend{inset:172px 0 auto;height:43px}
+  .adult-lesson-hero-copy{padding-block:16px 34px}
+  .adult-page .adult-lesson-hero-copy .breadcrumb-nav{display:none}
+  .adult-page .adult-lesson-hero-copy > .eyebrow{margin-bottom:10px}
+  .adult-page .adult-lesson-hero-copy h1{font-size:38px;margin-bottom:14px}
+  .adult-trust{margin:0 0 12px;font-size:12px}
+  .adult-lesson-hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+  .adult-hero-actions{order:1;margin-top:4px}
+  .adult-hero-note{order:2}
+  .adult-page .adult-hero-intro{order:3;font-size:14px;line-height:1.65;margin-top:14px}
+}
