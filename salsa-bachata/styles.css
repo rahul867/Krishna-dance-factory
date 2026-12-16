@@ -268,3 +268,30 @@
   .hero-quote cite{display:block;font:normal 12px/1.5 var(--sans);color:var(--muted)}
 }
 @media(max-width:374px){.hero-trust,.hero-trust-stars{font-size:11px}}
+
+/* Draft B (Codex suggestion): calmer mobile first screen */
+.cta-phone{display:none}
+@media(max-width:700px){
+  .cta-wide{display:none}
+  .cta-phone{display:inline}
+  .site-header .nav-wrap{height:56px;min-height:56px}
+  .site-header .brand small{display:none}
+  .hero{padding-top:210px}
+  .hero-image{left:0;right:0;width:100%;height:210px;object-fit:cover;object-position:center 30%;-webkit-mask-image:none;mask-image:none}
+  .hero-blend{inset:178px 0 auto;height:32px}
+  .hero-copy{padding:14px 0 40px}
+  .hero h1{margin-bottom:18px}
+  .hero-facts{order:0;margin:0 0 10px}
+  .hero-facts b{font-size:15px}
+  .hero-copy .hero-trust{order:0;margin:0 0 20px}
+  .trust-years{display:none}
+  .hero-actions{margin:0}
+  .hero-copy .hero-quote,.hero-copy .hero-intro,.welcome-strip{display:none}
+  .hero-copy>.breadcrumb-nav{display:none}
+  .hero-copy h1{order:-2}
+  .hero-copy .hero-facts{order:-1}
+  .mobile-contact{transition:transform .2s ease}
+  .mobile-contact.is-waiting{transform:translateY(110%);visibility:hidden}
+  .mobile-contact .mobile-btn-wa{order:-1;background:#e11b2c;color:#fff}
+  .mobile-contact .mobile-btn-call{background:#1c1c1c;color:#fff}
+}
