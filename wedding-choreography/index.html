@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="wedding.css?v=20261207">
   <script defer src="/tracking.js?v=20261207-wedding"></script>
   <script defer src="/wa-reference.js?v=20261210-reddit"></script>
-  <script defer src="wedding.js?v=20261207"></script>
+  <script defer src="wedding.js?v=20261216"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,63 +77,74 @@
     ]
   }
   </script>
+<script defer src="/site-navigation.js"></script>
+<link rel="stylesheet" href="/studio-pages.css">
+<script defer src="/lesson-video.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="/">
-        <img src="/salsa-bachata/assets/optimized/kdf-logo-192.webp" alt="" width="40" height="40">
-        <span>Krishna Dance Factory</span>
+  <header class="studio studio-head" id="page-start">
+    <div class="wrap mast">
+      <a class="studio-brand" href="/" aria-label="Krishna Dance Factory homepage">
+        <img src="/salsa-bachata/assets/optimized/kdf-logo-192.webp" alt="" width="192" height="192">
+        Krishna Dance Factory
       </a>
-      <nav class="section-nav" aria-label="On this page">
-        <a href="#package">Package</a>
-        <a class="nav-rehearsals" href="#rehearsals">Rehearsals</a>
-        <a class="nav-faq" href="#faq">FAQs</a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav id="main-navigation" aria-label="Main">
+        <a href="/#classes" class="program-active">Programs</a>
+        <a href="/about-krishna/">Meet Krishna</a>
+        <a href="/#reviews">Reviews</a>
+        <a href="/#location">Visit us</a>
       </nav>
+      <div class="contact">
+        <a href="tel:+919599353649" data-contact="call"><svg aria-hidden="true" class="studio-icon phone"><use href="/studio-icons.svg#phone"/></svg> Call Krishna</a>
+        <a class="studio-btn" href="https://wa.me/919599353649?text=Hi%20Krishna%2C%20I%27d%20like%20to%20check%20availability%20for%20wedding%20choreography." data-contact="whatsapp" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="studio-icon whatsapp"><use href="/studio-icons.svg#whatsapp"/></svg> WhatsApp Krishna</a>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="shell hero" aria-labelledby="wedding-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Sangeet, first dance &amp; solo entries</p>
-        <h1 id="wedding-title"><span class="hero-title-line">Wedding Dance</span> Choreography in <em>Gurgaon</em></h1>
-        <p class="hero-intro">Learn your wedding dance with Krishna, one section at a time. First-time dancers and families are welcome.</p>
-        <p class="hero-price"><strong>₹6,000</strong> <span>for 3 classes</span></p>
-        <a id="hero-cta" class="button button-primary" href="#availability" data-availability="hero">
-          Check availability <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-      <figure class="hero-photo">
-        <img src="media/hero-piano-couple-960.webp"
-          srcset="media/hero-piano-couple-640.webp 640w,
+    <section class="studio studio-hero studio-wedding" id="top" aria-labelledby="wedding-title">
+      <img alt="A dance pair demonstrating a dip beside a grand piano" class="studio-photo" fetchpriority="high" height="1080" sizes="(max-width: 700px) 100vw, 43vw" src="media/hero-piano-couple-960.webp" srcset="media/hero-piano-couple-640.webp 640w,
                   media/hero-piano-couple-960.webp 960w,
-                  media/hero-piano-couple-1440.webp 1440w"
-          sizes="(min-width: 1200px) 595px, (min-width: 850px) 50vw, calc(100vw - 40px)"
-          alt="A dance pair demonstrating a dip beside a grand piano" width="1440" height="1080"
-          fetchpriority="high">
-        <figcaption>First-dance demonstration</figcaption>
-      </figure>
+                  media/hero-piano-couple-1440.webp 1440w" width="1440"/>
+      <div class="wrap">
+        <a class="place" href="https://www.google.com/maps/dir/?api=1&amp;destination=Krishna%20Dance%20Factory%2C%20D4%2F4%2C%20Club%20Drive%2C%20DLF%20Exclusive%20Floors%2C%20Sector%2053%2C%20Gurugram%2C%20Haryana%20122011" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="studio-icon pin"><use href="/studio-icons.svg#pin"/></svg> Sector 53 · DLF Phase 5 <svg aria-hidden="true" class="studio-icon out"><use href="/studio-icons.svg#arrow"/></svg></a>
+        <h1 id="wedding-title">Wedding dance<br> <em>choreography.<svg class="sweep" aria-hidden="true" viewBox="0 0 360 25" preserveAspectRatio="none">
+          <path fill="currentColor" d="M2 19Q128 -7 306 8Q345 12 359 19Q233 3 42 23L54 20L6 25Q-1 24 2 19Z"/>
+        </svg></em></h1>
+        <p class="studio-intro">Learn your first dance, family sangeet or solo entry with Krishna in Gurgaon. Beginners welcome.</p>
+        <div class="actions">
+          <a class="studio-btn" data-availability="hero" href="#availability" id="hero-cta">Check availability <svg class="studio-icon down" aria-hidden="true"><use href="/studio-icons.svg#arrow"/></svg></a>
+          <span class="studio-price"><strong>₹6,000</strong> for 3 classes</span>
+        </div>
+      </div>
     </section>
+    <nav class="studio-jumps" aria-label="On this page">
+        <a href="#rehearsals">Rehearsals</a>
+        <a href="#package">Package</a>
+        <a href="#gallery-title">Gallery</a>
+        <a href="#availability">Availability</a>
+        <a href="#faq">FAQs</a>
+    </nav>
 
-    <div class="shell consent-slot" data-kdf-cookie-slot></div>
+
 
     <section id="rehearsals" class="shell rehearsal section" aria-labelledby="rehearsal-title">
       <div class="rehearsal-intro">
         <h2 id="rehearsal-title">How rehearsals work</h2>
         <p>Rehearse with Krishna at the Sector 53 studio, at home, at your wedding destination or online.</p>
       </div>
-      <figure class="rehearsal-photo">
-        <img src="/images/private-classes/one-to-one-coaching-960.webp"
-          srcset="/images/private-classes/one-to-one-coaching-640.webp 640w,
-                  /images/private-classes/one-to-one-coaching-960.webp 960w,
-                  /images/private-classes/one-to-one-coaching-1280.webp 1280w"
-          sizes="(min-width: 1200px) 550px, (min-width: 850px) 48vw, calc(100vw - 40px)"
-          alt="Krishna demonstrating partner footwork during private studio coaching" width="1672" height="941"
-          loading="lazy" decoding="async">
-        <figcaption>Private coaching at Krishna Dance Factory</figcaption>
-      </figure>
+      <figure class="rehearsal-photo lesson-clip" id="wedding-first-dance-by-the-piano">
+          <div class="lesson-player">
+            <video controls playsinline muted preload="none" width="960" height="540"
+              poster="/media/lessons/wedding-first-dance-by-the-piano.webp" src="/media/lessons/wedding-first-dance-by-the-piano.mp4"
+              aria-label="A couple opens out and turns beside a grand piano. Silent demonstration."></video>
+          </div>
+          <figcaption>A first dance by the piano</figcaption>
+        </figure>
       <dl class="rehearsal-plan">
         <div>
           <dt>Find your starting steps</dt>
@@ -204,7 +215,7 @@
             <figcaption>Studio coaching</figcaption>
           </figure></li>
           <li><figure>
-            <img src="media/hero-piano-couple-640.webp" alt="A dance pair demonstrating a dip beside a piano" width="640" height="480" loading="lazy" decoding="async">
+            <img src="/media/lessons/wedding-couple-open-hold.webp" alt="A couple holding hands in an open first-dance pose by the piano" width="1440" height="810" loading="lazy" decoding="async">
             <figcaption>First-dance demonstration</figcaption>
           </figure></li>
           <li><figure>
@@ -312,28 +323,50 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div>
-        <a class="brand" href="/">
-          <img src="/salsa-bachata/assets/optimized/kdf-logo-192.webp" alt="" width="36" height="36" loading="lazy">
-          <span>Krishna Dance Factory</span>
-        </a>
-        <address>DLF Exclusive Floors, D4/4, Club Drive<br>Phase 5, Sector 53, Gurugram</address>
+  <footer class="studio studio-foot">
+    <div class="wrap">
+      <div class="directory">
+        <div>
+          <a class="studio-brand" href="/" aria-label="Krishna Dance Factory homepage">
+            <img src="/salsa-bachata/assets/optimized/kdf-logo-192.webp" alt="" width="192" height="192">
+            Krishna Dance Factory
+          </a>
+          <address>DLF Exclusive Floors, D4/4, Club Drive<br>Phase 5, Sector 53, Gurugram<br>
+            <a href="https://maps.google.com/maps?cid=18175839460244014133" target="_blank" rel="noopener noreferrer">Studio directions ↗</a>
+          </address>
+        </div>
+        <div>
+          <a href="/salsa-bachata/">Salsa &amp; Bachata</a>
+          <a href="/kids-dance-classes/">Kids Dance Classes</a>
+          <a aria-current="page" href="/wedding-choreography/">Wedding Choreography</a>
+          <a href="/private-classes/">Private Lessons</a>
+        </div>
+        <div>
+          <a href="/guides/best-salsa-bachata-classes-in-gurgaon/">Salsa &amp; Bachata guide for Gurgaon</a>
+          <a href="/salsa-bachata/#salsa">Learn Salsa</a>
+          <a href="/salsa-bachata/#bachata">Learn Bachata</a>
+          <a href="/kids-dance-classes/#curriculum">Kids curriculum</a>
+        </div>
+        <div>
+          <a href="/about-krishna/">About Krishna</a>
+          <a href="https://www.instagram.com/krishnachoreographer/" target="_blank" rel="noopener noreferrer">Instagram <svg aria-hidden="true" class="studio-icon out"><use href="/studio-icons.svg#arrow"/></svg></a>
+          <a href="mailto:krishnachoreographer@gmail.com">Email Krishna</a>
+          <a href="#page-start">Back to top <svg aria-hidden="true" class="studio-icon up"><use href="/studio-icons.svg#arrow"/></svg></a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="/private-classes/">Private dance classes</a>
-        <a href="/salsa-bachata/">Salsa &amp; Bachata</a>
-        <a href="/kids-dance-classes/">Kids’ dance classes</a>
-        <a href="https://maps.google.com/maps?cid=18175839460244014133" target="_blank" rel="noopener noreferrer">Studio directions <span aria-hidden="true">↗</span></a>
-        <a href="/privacy-policy/">Privacy policy</a>
-        <button type="button" data-cookie-preferences hidden>Cookie preferences</button>
+      <div class="legal">
+        <span>© <span id="yr">2026</span> Krishna Dance Factory</span>
+        <div class="kdf-privacy-links">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <button type="button" data-cookie-preferences>Cookie preferences</button>
+        </div>
       </div>
     </div>
   </footer>
 
-  <div class="sticky-cta" hidden>
-    <a class="button button-primary" href="#availability" data-availability="mobile-sticky">Check availability <span aria-hidden="true">↓</span></a>
+  <div class="studio mobile-contact" id="studio-contact" role="group" aria-label="Contact Krishna">
+    <a class="studio-btn studio-call" href="tel:+919599353649" data-contact="call"><svg aria-hidden="true" class="studio-icon phone"><use href="/studio-icons.svg#phone"/></svg> Call Krishna</a>
+    <a class="studio-btn studio-wa" href="https://wa.me/919599353649?text=Hi%20Krishna%2C%20I%27d%20like%20to%20check%20availability%20for%20wedding%20choreography." data-contact="whatsapp" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="studio-icon whatsapp"><use href="/studio-icons.svg#whatsapp"/></svg> WhatsApp Krishna</a>
   </div>
 </body>
 </html>

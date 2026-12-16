@@ -73,7 +73,8 @@
     if (!action) return;
 
     if (action.dataset.contact) {
-      trackContact(action.dataset.contact, 'availability');
+      const placement = action.closest('header') ? 'header' : action.closest('.mobile-contact') ? 'mobile_sticky' : 'availability';
+      trackContact(action.dataset.contact, placement);
       return;
     }
 
@@ -102,21 +103,4 @@
     });
   });
 
-  if ('IntersectionObserver' in window) {
-    const sticky = document.querySelector('.sticky-cta');
-    const visible = new Map();
-    const targets = [
-      document.querySelector('#hero-cta'),
-      document.querySelector('[data-kdf-cookie-slot]'),
-      document.querySelector('#availability')
-    ];
-
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        visible.set(entry.target, entry.isIntersecting && entry.intersectionRect.height > 0);
-      }
-      sticky.hidden = targets.some(target => visible.get(target));
-    });
-    targets.forEach(target => observer.observe(target));
-  }
 })();
