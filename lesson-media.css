@@ -1,0 +1,49 @@
+/* Additional practice examples on the Private Lessons and Wedding pages. */
+.proof { margin: 22px 0 0 }
+.proof img { display: block; width: 100%; height: auto; border-radius: 14px }
+.proof figcaption { margin: 10px 0 0; padding: 0; font-size: 14px; line-height: 1.5; color: inherit }
+
+/* Keep the landscape still and vertical clip aligned without cropping the clip. */
+#reading-the-lead .lesson-player video { aspect-ratio: 406/722 }
+#reading-the-lead { max-width: 215px }
+.pair-set { display: grid; grid-template-columns: 1.72fr 1fr; align-items: start; gap: 14px }
+.dance-row-reversed .pair-set .dance-photo { grid-column: 1; grid-row: 1 }
+.private-page .pair-set .dance-photo img {
+  aspect-ratio: .968;
+  object-position: 50% center;
+  border-radius: 14px;
+}
+.pair-set figcaption, .pair-set figure.lesson-clip figcaption {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+#how-it-works .section-heading { align-items: center }
+#how-it-works .section-heading .proof { max-width: 460px; margin: 0 }
+#how-it-works .section-heading p:not(.eyebrow) {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 18px 0 0;
+  max-width: 46ch;
+}
+
+#package .proof { max-width: 390px }
+#package .proof figcaption { color: var(--paper) }
+.routine-details > div:first-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 36px;
+}
+.gallery-track { align-items: center }
+.gallery-track li:first-child img { aspect-ratio: 3/2; object-position: center }
+@media (max-width: 850px) {
+  #how-it-works .section-heading .proof { margin: 20px 0 0 }
+  .routine-details > div:first-child { grid-template-columns: 1fr; gap: 18px }
+  .pair-set { gap: 12px }
+}
+@media (max-width: 700px) {
+  .pair-set .dance-photo { width: 100% }
+  .pair-set figcaption, .pair-set figure.lesson-clip figcaption { font-size: 12px; line-height: 1.3 }
+  #reading-the-lead .lesson-play span { padding: 9px 11px }
+}

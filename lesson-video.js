@@ -1,5 +1,19 @@
 // Keep native controls when JavaScript is unavailable.
 document.querySelectorAll('.lesson-player video').forEach(video => {
+  // Request the lower clips' cover images as the visitor approaches them.
+  if (video.dataset.cover) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        video.poster = video.dataset.cover;
+        observer.disconnect();
+      }, { rootMargin: '450px' });
+      observer.observe(video);
+    } else {
+      video.poster = video.dataset.cover;
+    }
+  }
+
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'lesson-play';
