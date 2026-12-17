@@ -100,3 +100,21 @@
   .private-hero-actions { align-items:flex-start; flex-direction:column; }
   .private-page .private-final h2 { font-size:35px; }
 }
+
+/* Keep the partner hold clear of the headline in the studio rehearsal frame. */
+.studio-hero.studio-private .studio-photo { width: 64%; object-position: 14% top }
+.studio-hero.studio-private::before {
+  background: linear-gradient(90deg, #f7efe5 36%, #f7efe5dc 42%, transparent 56%);
+}
+@media (max-width: 1050px) {
+  .studio-hero.studio-private .studio-photo { object-position: 27% top }
+}
+@media (max-width: 700px) {
+  section.studio.studio-hero.studio-private { padding: 3vw var(--gutter) 5vw; gap: 5vw }
+  .studio-hero.studio-private::before { content: none }
+  .studio-hero.studio-private .wrap { grid-row: 1; margin: 0 }
+  .studio-hero.studio-private h1 { max-width: none; font-size: 12vw; margin-bottom: .55em }
+  .studio-hero.studio-private h1 br { display: initial }
+  .studio-hero.studio-private .actions { flex-flow: row wrap; align-items: center; gap: 5vw }
+  .studio-hero.studio-private .studio-photo { position: static; width: 100%; height: auto; border-radius: 14px }
+}
