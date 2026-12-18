@@ -157,6 +157,10 @@
       const params = arguments[2];
       if (['click_whatsapp', 'click_call'].includes(eventName)) {
         handleContactConversion(eventName, params);
+      } else if (eventName === 'wedding_inquiry_handoff') {
+        if (choice.marketing && production && window.fbq) {
+          window.fbq('trackSingle', ids.meta, 'Lead', { content_name: 'Wedding Inquiry', content_category: detectContentCategory() }, { eventID: 'kdf_lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 9) });
+        }
       } else if (typeof params.event_label === 'string' && params.event_label.includes('wa.me')) {
         try {
           const u = new URL(params.event_label, window.location.href);
@@ -250,6 +254,10 @@
       window.fbq('consent', 'grant');
       window.fbq('init', ids.meta);
       window.fbq('trackSingle', ids.meta, 'PageView');
+      const viewCategory = detectContentCategory();
+      if (viewCategory !== 'General') {
+        window.fbq('trackSingle', ids.meta, 'ViewContent', { content_name: viewCategory + ' Page', content_category: viewCategory });
+      }
     } else if (metaLoaded) {
       window.fbq('consent', choice.marketing ? 'grant' : 'revoke');
     }
