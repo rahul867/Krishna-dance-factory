@@ -78,19 +78,71 @@
   ]
 }
   </script>
+  <link rel="stylesheet" href="/studio-pages.css">
   <style>
-    .about-facts{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.25rem;margin:0 0 1.5rem}
-    .about-facts dt{opacity:.7;font-size:.85em;text-transform:uppercase;letter-spacing:.06em}
-    .about-facts dd{margin:0}
-    .teacher-copy h2{margin-top:1.75rem}
-    .teacher-copy blockquote{margin:.75rem 0;padding-left:1rem;border-left:2px solid currentColor}
-    .teacher-copy cite{display:block;opacity:.7;font-size:.85em;margin-top:.25rem}
-    .teacher-copy ul{padding-left:1.2rem}
-    .teacher-layout{align-items:start}
-    .teacher-photo{position:sticky;top:96px}
-    .teacher-copy>p:not(.eyebrow),.teacher-copy .about-facts,.teacher-copy ul,.teacher-copy blockquote{max-width:560px}
-    .teacher-copy h1{font-size:clamp(45px,4.9vw,65px);margin-bottom:25px}
-    @media(max-width:700px){.teacher-photo{position:static}}
+    .profile { --space: clamp(36px,5vw,80px) }
+    .profile h1, .profile h2 {
+      font: 400 clamp(2.15rem,4.1vw,4.25rem)/1.06 Georgia,serif;
+      letter-spacing: -.052em;
+    }
+    .profile em { color: var(--red) }
+    .profile .split { display: grid; grid-template-columns: 42% 1fr; gap: 7vw }
+    .profile .portrait { background: #291e1a; color: var(--paper) }
+    .portrait .split { align-items: center }
+    .portrait img {
+      grid-column: 1;
+      grid-row: 1;
+      width: 100%;
+      height: clamp(460px,43vw,630px);
+      object-fit: cover;
+      object-position: center 28%;
+    }
+    .portrait .intro { grid-column: 2; padding-block: var(--space) }
+    .portrait .role { font-size: .82rem; letter-spacing: .13em; font-weight: 700; text-transform: uppercase }
+    .portrait h1 { font-size: clamp(4rem,7.15vw,7.25rem); line-height: .95; margin: .22em 0 .26em -.04em }
+    .portrait em { color: #ff8e82 }
+    .portrait .summary { font-size: clamp(1.05rem,1.43vw,1.33rem); max-width: 26em; color: #efe4d9 }
+    .portrait .actions { margin-top: 24px; flex-flow: row wrap; align-items: center; gap: 8px 22px }
+    .portrait .actions a:last-child { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px }
+    .profile .block { padding-block: var(--space) }
+    .profile h2 { margin-bottom: 24px }
+    .profile .method { color: var(--muted); font-size: 1.125rem; line-height: 1.65; max-width: 42ch }
+    .profile .about-facts { display: grid; grid-template-columns: max-content 1fr; margin: 0 }
+    .about-facts dt, .about-facts dd { border-top: 1px solid var(--rule); padding: 12px 0; margin: 0 }
+    .about-facts dt { font-weight: 600; padding-right: 1.4rem }
+    .about-facts dd { color: var(--muted) }
+    .profile .about-facts a { text-decoration: underline; text-underline-offset: 3px }
+    .profile .testimonials { background: #f3e9dc }
+    .profile .quotes { display: grid; grid-template-columns: repeat(3,1fr); gap: 4vw }
+    .profile blockquote { border-top: 1px solid #d5c6b6; padding-top: 1.35rem; font: 400 clamp(1.4rem,2vw,2.1rem)/1.24 Georgia,serif; letter-spacing: -.025em }
+    .profile cite { display: block; margin-top: 1rem; font: 600 1rem/1.45 var(--sans); letter-spacing: 0; color: var(--muted) }
+    .profile cite::before { content: "— "; color: var(--red) }
+    .profile ul { list-style: none; margin: 0; padding: 0 }
+    .profile li a { display: flex; justify-content: space-between; gap: 1rem; padding-block: 15px; font-weight: 600; border-top: 1px solid var(--rule) }
+    .profile li a::after { content: "↗"; color: var(--red) }
+    .profile li a:hover { color: var(--red) }
+    @media (max-width: 900px) {
+      .profile .split { gap: 4vw }
+      .profile .quotes { grid-template-columns: 1fr; gap: 24px }
+      .portrait .actions { gap: 6px 16px }
+      .portrait .intro { padding-block: 32px }
+    }
+    @media (max-width: 700px) {
+      .profile .split { grid-template-columns: 1fr; gap: 32px }
+      .portrait .split { gap: 20px; padding-block: 28px }
+      .portrait .intro { grid-column: 1; padding: 0 }
+      .portrait .role { font-size: .72rem; letter-spacing: .09em }
+      .portrait h1 { font-size: 11.2vw; margin: .36em 0 }
+      .portrait h1 br { display: none }
+      .portrait .summary { font-size: 1rem }
+      .portrait .actions { margin-top: 16px }
+      .portrait .actions a:last-child { font-size: .9rem }
+      .portrait img { grid-row: 2; height: min(75vw,330px); object-position: center 24%; border-radius: 14px }
+      .profile h2 { margin-bottom: 18px }
+      .profile .method { font-size: 1rem }
+      .about-facts dt { padding-right: .75rem; font-size: .9rem }
+      .about-facts dd { font-size: .95rem }
+    }
   </style>
 <script type="application/ld+json">
 {
@@ -114,133 +166,136 @@
 </script>
 </head>
 <body>
-<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="https://krishnadancefactory.in/" aria-label="Krishna Dance Factory homepage">
-        <img src="/salsa-bachata/assets/optimized/kdf-logo-192.webp" alt="KDF" width="192" height="192">
-        <span>Krishna Dance Factory<small>DANCE STUDIO · DLF PHASE 5, GURGAON</small></span>
+  <header class="studio studio-head" id="page-start">
+    <div class="wrap mast">
+      <a class="studio-brand" href="/" aria-label="Krishna Dance Factory homepage">
+        <img src="/salsa-bachata/assets/optimized/kdf-logo-192.webp" alt="" width="192" height="192">
+        Krishna Dance Factory
       </a>
-      <nav id="main-navigation" class="main-nav" aria-label="Main page navigation">
+      <button class="menu-toggle" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav id="main-navigation" aria-label="Main">
         <a href="/#classes">Programs</a>
-        <a href="/salsa-bachata/">Salsa &amp; Bachata</a>
-        <a href="/kids-dance-classes/">Kids Dance</a>
-        <a href="/wedding-choreography/">Wedding Choreo</a>
-        <a href="/private-classes/">Private Lessons</a>
-        <a href="/about-krishna/">Instructor</a>
-        <a href="/#location">Studio</a>
+        <a href="/about-krishna/" aria-current="page">Meet Krishna</a>
+        <a href="/#reviews">Reviews</a>
+        <a href="/#location">Visit us</a>
       </nav>
-      <div class="nav-actions">
-        <a class="button button-call button-call-header" href="tel:+919599353649">
-          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
-          <span>Call Krishna</span>
-        </a>
-        <a class="button button-outline button-wa-header" href="https://wa.me/919599353649?text=Hi%20Krishna!%20I'm%20exploring%20dance%20classes%20at%20KDF%20in%20Gurgaon.%20Please%20share%20details%20for%20current%20batches." target="_blank" rel="noopener noreferrer">
-          <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.16c-.24.68-1.4 1.28-1.94 1.34-.51.06-1.18.08-3.41-.83-2.68-1.1-4.39-3.83-4.52-4.01-.13-.18-1.08-1.44-1.08-2.75 0-1.31.69-1.96.93-2.22.24-.26.54-.33.72-.33.18 0 .36 0 .52.01.17.01.4.06.61.56.24.57.82 2 .89 2.15.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.32.4-.46.54-.15.15-.31.31-.13.62.18.31.8 1.31 1.71 2.12 1.17 1.04 2.16 1.36 2.47 1.51.31.15.49.13.67-.08.18-.21.78-.91.99-1.22.21-.31.42-.26.7-.15.28.11 1.77.83 2.07.98.3.15.5.23.57.35.07.12.07.72-.17 1.4z"/></svg>
-          <span>WhatsApp Krishna</span>
-        </a>
-        <button class="menu-toggle" aria-label="Open navigation" aria-controls="main-navigation" aria-expanded="false">
-          <span></span><span></span>
-        </button>
+      <div class="contact">
+        <a href="tel:+919599353649"><svg aria-hidden="true" class="studio-icon phone"><use href="/studio-icons.svg#phone"/></svg> Call Krishna</a>
+        <a class="studio-btn" href="https://wa.me/919599353649?text=Hi%20Krishna!%20I'm%20exploring%20dance%20classes%20at%20KDF%20in%20Gurgaon.%20Please%20share%20details%20for%20current%20batches." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="studio-icon whatsapp"><use href="/studio-icons.svg#whatsapp"/></svg> WhatsApp Krishna</a>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <section class="teacher-section dark-section section-space" id="krishna" aria-labelledby="teacher-title">
-      <div class="container teacher-layout">
-        <figure class="teacher-photo">
-          <img src="/salsa-bachata/assets/optimized/krishna-portrait-800.webp" srcset="/salsa-bachata/assets/optimized/krishna-portrait-480.webp 480w, /salsa-bachata/assets/optimized/krishna-portrait-800.webp 800w, /salsa-bachata/assets/optimized/krishna-portrait-1200.webp 1200w" sizes="(max-width: 700px) 420px, 512px" alt="Krishna Prajapati, choreographer and founder of Krishna Dance Factory, Gurgaon" width="1200" height="1800" decoding="async">
-          <figcaption>Krishna Prajapati · Founder &amp; lead choreographer</figcaption>
-        </figure>
-        <div class="teacher-copy">
-          <p class="eyebrow">Choreographer · Founder, Krishna Dance Factory</p>
-          <h1 id="teacher-title">Krishna<br><em>Prajapati.</em></h1>
-          <p class="teacher-intro">Gurgaon choreographer who turns first-time dancers into confident ones: salsa, bachata, Bollywood, kids' dance and wedding routines.</p>
-          <p><a class="button button-cream" href="https://www.instagram.com/krishnachoreographer/" rel="me noopener" target="_blank">Follow @krishnachoreographer ↗</a></p>
+  <main id="main" class="studio profile">
+    <section class="portrait" id="krishna" aria-labelledby="teacher-title">
+      <div class="wrap split">
+        <div class="intro">
+          <p class="role">Founder &amp; lead choreographer</p>
+          <h1 id="teacher-title">Krishna<br> <em>Prajapati.</em></h1>
+          <p class="summary">Krishna has taught dance in Gurgaon for over 12 years. He helps beginners learn Salsa and Bachata, teaches kids and choreographs wedding dances.</p>
+          <div class="actions">
+            <a class="studio-btn" href="https://wa.me/919599353649?text=Hi%20Krishna!%20I%20found%20your%20About%20page%20and%20want%20to%20join%20a%20class." target="_blank" rel="noopener noreferrer">WhatsApp Krishna <svg class="studio-icon whatsapp" aria-hidden="true"><use href="/studio-icons.svg#whatsapp"/></svg></a>
+            <a href="#programs">Explore classes</a>
+          </div>
+        </div>
+        <img src="/salsa-bachata/assets/optimized/krishna-portrait-800.webp" srcset="/salsa-bachata/assets/optimized/krishna-portrait-480.webp 480w, /salsa-bachata/assets/optimized/krishna-portrait-800.webp 800w, /salsa-bachata/assets/optimized/krishna-portrait-1200.webp 1200w" sizes="(max-width: 700px) 90vw, (max-width: 1440px) 38vw, 530px" alt="Krishna Prajapati, choreographer and founder of Krishna Dance Factory, Gurgaon" width="1200" height="1800" decoding="async" fetchpriority="high">
+      </div>
+    </section>
 
-          <h2>At a glance</h2>
-          <dl class="about-facts">
+    <section class="wrap split block" aria-labelledby="teaching">
+      <div>
+        <h2 id="teaching">How Krishna <em>teaches</em></h2>
+        <p class="method">Every step is broken into simple body mechanics before any choreography starts. Krishna personally corrects posture, grip and weight transfer, so students stop counting and start feeling the music. No judgment, no hierarchy, just weekly progress.</p>
+      </div>
+      <div>
+        <h2>At a <em>glance</em></h2>
+        <dl class="about-facts">
             <dt>Role</dt><dd>Founder &amp; lead choreographer, <a href="/">Krishna Dance Factory</a></dd>
             <dt>Based in</dt><dd>DLF Phase 5, Sector 53, Gurugram</dd>
-            <dt>Teaching</dt><dd>12+ years: beginners, working professionals, children, wedding couples</dd>
+            <dt>Teaching</dt><dd>12+ years teaching beginners, working professionals, children, wedding couples</dd>
             <dt>Styles</dt><dd>Salsa, Bachata, Bollywood, wedding &amp; sangeet choreography, kids' dance</dd>
             <dt>Student rating</dt><dd>5.0 on Google reviews</dd>
             <dt>Languages</dt><dd>English, Hindi</dd>
           </dl>
+      </div>
+    </section>
 
-          <h2>How Krishna teaches</h2>
-          <p>Every step is broken into simple body mechanics before any choreography starts. Krishna personally corrects posture, grip and weight transfer, so students stop counting and start feeling the music. No judgment, no hierarchy, just weekly progress.</p>
+    <section class="testimonials block" aria-labelledby="student-quotes">
+      <div class="wrap">
+        <h2 id="student-quotes">What <em>students</em> say</h2>
+        <div class="quotes" aria-label="Google reviews" role="group">
+          <blockquote>“Krishna pays a lot of attention to techniques and details.” <cite>Tanuja Shukla</cite></blockquote>
+          <blockquote>“The vibe is super welcoming.” <cite>Jyoti Rana</cite></blockquote>
+          <blockquote>“The environment is fun and motivating.” <cite>Neha Kanade</cite></blockquote>
+        </div>
+      </div>
+    </section>
 
-          <h2>What students say</h2>
-          <blockquote>“Krishna pays a lot of attention to techniques and details.” <cite>Google review, Tanuja Shukla</cite></blockquote>
-          <blockquote>“The vibe is super welcoming.” <cite>Google review, Jyoti Rana</cite></blockquote>
-          <blockquote>“The environment is fun and motivating.” <cite>Google review, Neha Kanade</cite></blockquote>
-
-          <h2>Learn or work with Krishna</h2>
-          <ul>
+    <div class="wrap split block" id="programs">
+      <section aria-labelledby="classes-heading">
+        <h2 id="classes-heading">Learn with <em>Krishna</em></h2>
+        <ul>
             <li><a href="/salsa-bachata/">Salsa &amp; Bachata classes</a></li>
             <li><a href="/kids-dance-classes/">Kids dance classes</a></li>
             <li><a href="/wedding-choreography/">Wedding &amp; sangeet choreography</a></li>
             <li><a href="/private-classes/">Private dance lessons</a></li>
           </ul>
-
-          <h2>Find Krishna online</h2>
-          <ul>
-            <li><a href="https://www.instagram.com/krishnachoreographer/" rel="me noopener" target="_blank">Instagram · @krishnachoreographer (Krishna)</a></li>
-            <li><a href="https://www.instagram.com/krishnadance_factory_kdf/" rel="noopener" target="_blank">Instagram · @krishnadance_factory_kdf (studio)</a></li>
+      </section>
+      <section aria-labelledby="online-heading">
+        <h2 id="online-heading">Find Krishna <em>online</em></h2>
+        <ul>
+            <li><a href="https://www.instagram.com/krishnachoreographer/" rel="me noopener" target="_blank">Krishna on Instagram</a></li>
+            <li><a href="https://www.instagram.com/krishnadance_factory_kdf/" rel="noopener" target="_blank">Studio on Instagram</a></li>
             <li><a href="https://www.facebook.com/k1krishna/" rel="me noopener" target="_blank">Facebook · k1krishna</a></li>
             <li><a href="https://www.youtube.com/@KrishnaDanceFactory" rel="noopener" target="_blank">YouTube · Krishna Dance Factory</a></li>
           </ul>
-          <p><a class="button button-cream" href="https://wa.me/919599353649?text=Hi%20Krishna!%20I%20found%20your%20About%20page%20and%20want%20to%20join%20a%20class." target="_blank" rel="noopener noreferrer">Message Krishna on WhatsApp</a></p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer dark-section">
-    <div class="container footer-top">
-      <a class="brand" href="https://krishnadancefactory.in/">
-        <img src="/salsa-bachata/assets/optimized/kdf-logo-192.webp" alt="KDF" width="192" height="192">
-        <span>Krishna Dance Factory<small>DLF PHASE 5 · SECTOR 53, GURUGRAM</small></span>
+  <footer class="studio studio-foot">
+    <div class="wrap">
+      <div class="directory">
+        <a class="studio-brand" href="/" aria-label="Krishna Dance Factory homepage">
+        <img src="/salsa-bachata/assets/optimized/kdf-logo-192.webp" alt="" width="192" height="192">
+        Krishna Dance Factory
       </a>
-      <div class="footer-links">
-        <a href="/salsa-bachata/">Salsa &amp; Bachata</a>
-        <a href="/kids-dance-classes/">Kids Dance Classes</a>
-        <a href="/wedding-choreography/">Wedding Choreography</a>
-        <a href="/private-classes/">Private Dance Classes</a>
-        <a href="/#location">Studio Location</a>
-        <a href="/about-krishna/">About Krishna Prajapati</a>
-        <a href="https://www.instagram.com/krishnachoreographer/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-        <a href="mailto:krishnachoreographer@gmail.com">Email Krishna</a>
+        <div>
+          <a href="/salsa-bachata/">Salsa &amp; Bachata</a>
+          <a href="/kids-dance-classes/">Kids Dance Classes</a>
+          <a href="/wedding-choreography/">Wedding Choreography</a>
+          <a href="/private-classes/">Private Lessons</a>
+        </div>
+        <div>
+          <a href="/guides/best-salsa-bachata-classes-in-gurgaon/">Salsa &amp; Bachata guide for Gurgaon</a>
+          <a href="/salsa-bachata/#salsa">Learn Salsa</a>
+          <a href="/salsa-bachata/#bachata">Learn Bachata</a>
+          <a href="/kids-dance-classes/#curriculum">Kids curriculum</a>
+        </div>
+        <div>
+          <a href="/about-krishna/">About Krishna</a>
+          <a href="https://www.instagram.com/krishnachoreographer/" target="_blank" rel="noopener noreferrer">Instagram <svg aria-hidden="true" class="studio-icon out"><use href="/studio-icons.svg#arrow"/></svg></a>
+          <a href="mailto:krishnachoreographer@gmail.com">Email Krishna</a>
+          <a href="#page-start">Back to top <svg aria-hidden="true" class="studio-icon up"><use href="/studio-icons.svg#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© <span id="yr">2026</span> Krishna Dance Factory</span>
+        <div class="kdf-privacy-links">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <button type="button" data-cookie-preferences>Cookie preferences</button>
+        </div>
       </div>
     </div>
-    <div class="container more-kdf">
-      <span>Topical Guides</span>
-      <a href="https://krishnadancefactory.in/guides/best-salsa-bachata-classes-in-gurgaon/">Gurgaon Salsa &amp; Bachata Guide</a>
-      <a href="/salsa-bachata/#salsa">Salsa Pillar</a>
-      <a href="/salsa-bachata/#bachata">Bachata Pillar</a>
-      <a href="/kids-dance-classes/#curriculum">Kids Curriculum</a>
-    </div>
-    <div class="container footer-bottom">
-      <span>© 2026 Krishna Dance Factory</span>
-      <a href="#main">Back to top ↑</a>
-    </div>
-  <div class="kdf-privacy-links"><a href="/privacy-policy/">Privacy Policy</a><button type="button" data-cookie-preferences>Cookie preferences</button></div>
   </footer>
 
-  <!-- ============ MOBILE STICKY CONTACT BAR ============ -->
-  <div class="mobile-contact" aria-label="Contact Krishna">
-    <a class="mobile-btn mobile-btn-call" href="tel:+919599353649">
-      <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
-      <span>Call Krishna</span>
-    </a>
-    <a class="mobile-btn mobile-btn-wa" href="https://wa.me/919599353649?text=Hi%20Krishna!%20I'm%20exploring%20dance%20classes%20at%20KDF%20in%20Gurgaon.%20Please%20share%20details%20for%20current%20batches." target="_blank" rel="noopener noreferrer">
-      <svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm5.8 14.16c-.24.68-1.4 1.28-1.94 1.34-.51.06-1.18.08-3.41-.83-2.68-1.1-4.39-3.83-4.52-4.01-.13-.18-1.08-1.44-1.08-2.75 0-1.31.69-1.96.93-2.22.24-.26.54-.33.72-.33.18 0 .36 0 .52.01.17.01.4.06.61.56.24.57.82 2 .89 2.15.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.32.4-.46.54-.15.15-.31.31-.13.62.18.31.8 1.31 1.71 2.12 1.17 1.04 2.16 1.36 2.47 1.51.31.15.49.13.67-.08.18-.21.78-.91.99-1.22.21-.31.42-.26.7-.15.28.11 1.77.83 2.07.98.3.15.5.23.57.35.07.12.07.72-.17 1.4z"/></svg>
-      <span>WhatsApp Krishna</span>
-    </a>
+  <div class="studio mobile-contact" id="studio-contact" role="group" aria-label="Contact Krishna">
+    <a class="studio-btn studio-call" href="tel:+919599353649"><svg aria-hidden="true" class="studio-icon phone"><use href="/studio-icons.svg#phone"/></svg> Call Krishna</a>
+    <a class="studio-btn studio-wa" href="https://wa.me/919599353649?text=Hi%20Krishna!%20I'm%20exploring%20dance%20classes%20at%20KDF%20in%20Gurgaon.%20Please%20share%20details%20for%20current%20batches." target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="studio-icon whatsapp"><use href="/studio-icons.svg#whatsapp"/></svg> WhatsApp Krishna</a>
   </div>
 </body>
 </html>
