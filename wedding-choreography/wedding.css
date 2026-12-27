@@ -162,10 +162,7 @@ figcaption { padding: .57rem 0 0; color: var(--muted); font-size: .83rem; }
 .gallery-controls { display: flex; justify-content: center; gap: .5rem; margin-block: .7rem; }
 .gallery-controls button { min-inline-size: 44px; min-block-size: 44px; border: 1px solid var(--muted); border-radius: 50%; color: var(--ink); background: var(--card); }
 @media (min-width: 1060px) {
-  .gallery-track { justify-content: center; align-items: center; overflow: visible; padding-inline: 1.5rem; }
-  .gallery-track li { flex-shrink: 1; min-inline-size: 0; }
-  .gallery-track li:first-child { transform: rotate(-4deg); }
-  .gallery-track li:last-child { transform: rotate(4deg); }
+  .gallery-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; overflow: visible; padding-inline: 1.5rem; }
   .gallery-controls { display: none; }
 }
 .availability-heading { display: grid; gap: .45rem 1rem; }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://krishnadancefactory.in/</loc>
     <lastmod>2026-10-30</lastmod>
@@ -26,7 +26,14 @@
   </url>
   <url>
     <loc>https://krishnadancefactory.in/wedding-choreography/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://krishnadancefactory.in/media/lessons/stage-dance-performance-760.webp</image:loc></image:image>
+    <image:image><image:loc>https://krishnadancefactory.in/media/lessons/wedding-couple-open-hold.webp</image:loc></image:image>
+    <image:image><image:loc>https://krishnadancefactory.in/media/lessons/bollywood-group-routine-760.webp</image:loc></image:image>
+    <image:image><image:loc>https://krishnadancefactory.in/media/lessons/first-dance-hold-by-piano-760.webp</image:loc></image:image>
+    <image:image><image:loc>https://krishnadancefactory.in/media/lessons/couple-pose-painted-door-760.webp</image:loc></image:image>
+    <image:image><image:loc>https://krishnadancefactory.in/media/lessons/group-routine-outdoor-practice-760.webp</image:loc></image:image>
+    <image:image><image:loc>https://krishnadancefactory.in/media/lessons/couple-demonstration-in-class-760.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
