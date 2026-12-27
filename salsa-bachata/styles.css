@@ -295,3 +295,4 @@
   .mobile-contact .mobile-btn-wa{order:-1;background:#e11b2c;color:#fff}
   .mobile-contact .mobile-btn-call{background:#1c1c1c;color:#fff}
 }
+@media(min-width:701px){.community-gallery-three{grid-template-columns:repeat(3,1fr)}}
